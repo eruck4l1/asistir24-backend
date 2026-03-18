@@ -5,7 +5,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.get("/",(req.res)=>{res.send("servidor activo🚀");})
 let solicitudes = [];
 
 app.post('/api/contratar', (req, res) => {
@@ -17,5 +17,6 @@ app.post('/api/contratar', (req, res) => {
 app.get('/api/admin', (req, res) => {
   res.json(solicitudes);
 });
+const PORT = process.env.PORT || 3000;
 
-app.listen(3000, () => console.log("Servidor en puerto 3000"));
+app.listen(PORT, () => console.log("Servidor en puerto", PORT));
